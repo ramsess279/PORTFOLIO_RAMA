@@ -106,6 +106,6 @@ export const defaultPortfolioContent: PortfolioContent = {
   },
   projects: (projectsData.projects as PortfolioProject[]).map((project) => ({
     ...project,
-    featured: [-1, 0, 1, 9].includes(project.id),
+    featured: [-1, 0, 1, 9, 13, 14].includes(project.id),
   })),
 };

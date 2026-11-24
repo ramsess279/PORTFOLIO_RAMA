@@ -237,6 +237,95 @@
       ],
       "demo": "https://hackathon-musee-cheikh.vercel.app/",
       "difficulty": 3
+    },
+    {
+      "id": 13,
+      "kind": "design",
+      "title": "AYOS Opérations - Design system & interfaces web et mobile",
+      "technologies": [
+        "Figma",
+        "Design system",
+        "UI/UX",
+        "Prototypage",
+        "Composants"
+      ],
+      "description": "Conception d’un système de design et de maquettes pour les opérations hôtelières : espaces web équipe et client, expérience mobile salarié, composants réutilisables et thèmes clair et sombre.",
+      "fullDescription": "AYOS rassemble une bibliothèque de composants et des interfaces adaptées aux opérations hôtelières. Les parcours web couvrent le pilotage des missions, des équipes et des clients ; l’espace salarié mobile regroupe l’accueil, les missions, le planning, les documents et le profil. Le travail Figma comprend les déclinaisons claires et sombres ainsi que des parcours de prototypage et des interactions. Cette application est distincte d’AppAyos / AyosHouse, l’application de suivi du ménage des chambres de la même entreprise.",
+      "cvSummary": "Design system Figma, maquettes web et mobile salarié, composants réutilisables, thèmes clair/sombre et prototypage des parcours AYOS.",
+      "duration": "2026",
+      "media": [
+        {"type": "image", "src": "/images/projects/ayos/landing-hero.png", "caption": "AYOS - accueil public web"},
+        {
+          "type": "image",
+          "src": "/images/projects/ayos/dashboard.png",
+          "caption": "Tableau de bord web - thème clair"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/ayos/dashboard-dark.png",
+          "caption": "Tableau de bord web - thème sombre"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/ayos/mobile-home.png",
+          "caption": "Espace salarié mobile - accueil"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/ayos/mobile-planning.png",
+          "caption": "Espace salarié mobile - planning"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/ayos/mobile-dark.png",
+          "caption": "Espace salarié mobile - thème sombre"
+        }
+      ],
+      "demo": "https://www.figma.com/proto/VUWy6WyxKVH4knfWG66Ckw/AYOS-Operations?page-id=2006%3A8&node-id=2092-510&scaling=scale-down&content-scaling=fixed",
+      "designLinks": [
+        {
+          "label": "Prototype web",
+          "url": "https://www.figma.com/proto/VUWy6WyxKVH4knfWG66Ckw/AYOS-Operations?page-id=2006%3A8&node-id=2092-510&scaling=scale-down&content-scaling=fixed"
+        },
+        {
+          "label": "Prototype espace salarié",
+          "url": "https://www.figma.com/proto/VUWy6WyxKVH4knfWG66Ckw/AYOS-Operations?page-id=2006%3A11&node-id=2092-801&scaling=scale-down&content-scaling=fixed"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "kind": "design",
+      "title": "AppAyos Mobile - AyosHouse & suivi des chambres",
+      "technologies": [
+        "Figma",
+        "UI/UX mobile",
+        "Prototypage",
+        "Parcours métier"
+      ],
+      "description": "Design d’une application mobile dédiée au suivi du ménage des chambres : accès par badge, liste des chambres, démarrage et fin d’intervention, contrôles et alertes techniques.",
+      "fullDescription": "AppAyos / AyosHouse est une application mobile de la même entreprise qu’AYOS Opérations, avec un usage distinct : accompagner les équipes de ménage dans le suivi des chambres. Les écrans Figma présentent la connexion par badge, les chambres à traiter, les interventions en cours, les confirmations de fin de tâche, les contrôles et les problèmes techniques.",
+      "cvSummary": "Maquettes et prototype mobile AyosHouse : accès par badge, parcours de suivi des chambres, interventions, contrôles et alertes.",
+      "duration": "Projet de design mobile",
+      "media": [
+        {"type": "image", "src": "/images/projects/appayos-mobile/splash.png", "caption": "AyosHouse - écran d’ouverture"},
+        {
+          "type": "image",
+          "src": "/images/projects/appayos-mobile/rooms.png",
+          "caption": "AyosHouse - liste des chambres et états d’intervention"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/appayos-mobile/login.png",
+          "caption": "AyosHouse - connexion et accès par badge"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/appayos-mobile/tracking.png",
+          "caption": "AyosHouse - suivi d’une intervention en cours"
+        }
+      ],
+      "demo": "https://www.figma.com/proto/mC80m4N8ViXH3c7E6GAGwx/AppAyos-Mobile?page-id=0%3A1&node-id=2-429&scaling=scale-down&content-scaling=fixed"
     }
   ]
 }

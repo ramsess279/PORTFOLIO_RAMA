@@ -1,13 +1,17 @@
+import { DeviceFrame } from "@/components/DeviceFrame";
+import "@/styles-design-projects.css";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Braces, ChevronLeft, ChevronRight, Clock, ExternalLink, Pause, Play } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useReveal } from "@/hooks/useReveal";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
 
-type Media = { type: string; src: string };
+type Media = { type: string; src: string; caption?: string };
 
 const identities: Record<number, { name: string; suffix?: string; discipline: string; bg: string; surface: string; ink: string; accent: string; soft: string }> = {
   [-1]: { name: "Naatalvote", discipline: "Civic tech · Sénégal", bg: "#06271d", surface: "#0d382b", ink: "#f5ecd1", accent: "#e1c66f", soft: "#a7c4b6" },
+  14: { name: "AyosHouse", suffix: "APPAYOS MOBILE", discipline: "Design UI/UX · Housekeeping", bg: "#101b32", surface: "#192a49", ink: "#f7f9fd", accent: "#7eb4ff", soft: "#b8c9e3" },
+  13: { name: "AYOS", suffix: "DESIGN SYSTEM", discipline: "Design UI/UX · Web & mobile", bg: "#0b111b", surface: "#142033", ink: "#f4f6fb", accent: "#eab34d", soft: "#b5c1d4" },
   0: { name: "MiniBloom", suffix: "STORE", discipline: "E-commerce · Enfance", bg: "#f8eee8", surface: "#fff9f5", ink: "#412f40", accent: "#d96f83", soft: "#806b79" },
   1: { name: "GESS", suffix: "ENTREPRISE", discipline: "SaaS · Ressources humaines", bg: "#09162d", surface: "#102344", ink: "#f3f6fb", accent: "#5fa9f5", soft: "#a8b8cf" },
   9: { name: "Sénégal", suffix: "TRAVEL", discipline: "Voyage · Culture", bg: "#143d32", surface: "#205345", ink: "#fff4da", accent: "#efa73e", soft: "#b9d1c7" },
@@ -30,6 +34,28 @@ type TechnicalProfile = {
 };
 
 const technicalProfiles: Record<number, TechnicalProfile> = {
+  14: {
+    role: "Design UI/UX mobile & prototypage",
+    problem: "Donner aux équipes de ménage une vue claire des chambres à traiter et des actions à effectuer, de la prise en charge jusqu’au contrôle de l’intervention.",
+    architecture: "Une interface mobile centrée sur la liste des chambres, leurs statuts et les actions contextuelles. Le prototype Figma relie les écrans de connexion, de suivi et de confirmation.",
+    decisions: ["Accès par badge pour le parcours de connexion", "États distincts pour les chambres à faire, en cours, à contrôler et terminées", "Confirmations dédiées aux actions de fin d’intervention et de validation"],
+    contributions: ["Conception des écrans mobiles de connexion et de scan de badge", "Organisation de la liste des chambres et des filtres par statut", "Conception des parcours de démarrage, de fin et de contrôle d’une intervention", "Écrans d’alertes, de problèmes techniques et de navigation", "Prototypage des enchaînements entre les écrans"],
+    outcome: "Un prototype mobile consultable dans Figma, dédié au suivi opérationnel du ménage des chambres. AppAyos reste présenté séparément d’AYOS Opérations.",
+    nextStep: "Tester la compréhension des statuts et des actions auprès des utilisateurs terrain.",
+    layers: ["Connexion", "Chambres", "Intervention", "Contrôle"],
+    tradeoff: "Donner la priorité aux informations et aux actions utiles sur le terrain, dans un écran mobile compact.",
+  },
+  13: {
+    role: "Design UI/UX & prototypage Figma",
+    problem: "Rendre les opérations hôtelières lisibles pour trois publics : l’équipe AYOS qui pilote les missions, les clients et les salariés qui consultent leurs informations sur mobile.",
+    architecture: "Un système de design commun relie les fondations visuelles, les composants réutilisables et les écrans métier. Les interfaces web et mobile disposent de déclinaisons claires et sombres.",
+    decisions: ["Des composants partagés pour garder une cohérence entre les écrans", "Une navigation adaptée à chaque rôle et au format mobile", "Des états d’interface et des transitions documentés dans Figma"],
+    contributions: ["Conception des maquettes web pour les espaces équipe et client", "Conception de l’expérience salarié mobile : accueil, missions, planning, documents et profil", "Organisation des fondations et des composants : boutons, champs, navigation, cartes et overlays", "Déclinaison des interfaces en thèmes clair et sombre", "Prototypage des parcours et des interactions : navigation, notifications et modales"],
+    outcome: "Un ensemble de maquettes web et mobile consultables dans Figma, soutenu par une bibliothèque de composants et des parcours de prototypage.",
+    nextStep: "Recueillir des retours sur les parcours et affiner les écrans avant leur intégration.",
+    layers: ["Fondations", "Composants", "Écrans", "Prototype"],
+    tradeoff: "Partager les fondations visuelles tout en adaptant la densité d’information et la navigation aux usages web et mobile.",
+  },
   [-1]: {
     role: "Architecture back-end",
     problem: "Transformer un processus de vote sensible en règles métier explicites, sans laisser le framework dicter le fonctionnement du domaine.",
@@ -88,7 +114,7 @@ const buildFallbackProfile = (description: string): TechnicalProfile => ({
   tradeoff: "Concentrer l’effort sur la valeur centrale du produit avant les optimisations secondaires.",
 });
 
-const ProjectCarousel = ({ media, title }: { media: Media[]; title: string }) => {
+const ProjectCarousel = ({ media, title, framed = false }: { media: Media[]; title: string; framed?: boolean }) => {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -118,8 +144,9 @@ const ProjectCarousel = ({ media, title }: { media: Media[]; title: string }) =>
               {item.type === "video" ? (
                 <video src={item.src} controls playsInline preload={index === active ? "metadata" : "none"} poster={poster} onPlay={() => setPaused(true)} />
               ) : (
-                <img src={item.src} alt={`${title} — aperçu ${index + 1}`} loading={index > 1 ? "lazy" : "eager"} decoding="async" />
+                framed ? <DeviceFrame src={item.src} alt={item.caption || `${title} — aperçu ${index + 1}`} loading={index > 1 ? "lazy" : "eager"} /> : <img src={item.src} alt={item.caption || `${title} — aperçu ${index + 1}`} loading={index > 1 ? "lazy" : "eager"} decoding="async" />
               )}
+              {item.caption && <figcaption className="design-media-caption">{item.caption}</figcaption>}
             </figure>
           ))}
         </div>
@@ -155,6 +182,7 @@ const ProjectDetail = () => {
   if (!project) return <Navigate to="/projects" replace />;
 
   const identity = identities[project.id] || { ...fallbackIdentity, name: project.title.split(/\s[-–]\s/)[0] };
+  const isDesign = project.kind === "design";
   const hasDemo = Boolean(project.demo && project.demo !== "#");
   const media = project.media.filter((item) => item.src !== "/placeholder.svg");
   const technicalProfile = technicalProfiles[project.id] || buildFallbackProfile(project.description);
@@ -167,7 +195,7 @@ const ProjectDetail = () => {
   } as CSSProperties;
 
   return (
-    <article ref={ref} className="case-study project-world" style={themeStyle}>
+    <article ref={ref} className={`case-study project-world${isDesign ? " case-study--design" : ""}`} style={themeStyle}>
       <section className="case-identity">
         <div className="section-shell">
           <Link to="/projects" className="case-back"><ArrowLeft /> Tous les projets</Link>
@@ -184,11 +212,16 @@ const ProjectDetail = () => {
             </div>
             <div className="identity-summary">
               <p>{project.fullDescription || project.description}</p>
-              {hasDemo ? <a href={project.demo} target="_blank" rel="noreferrer">Explorer le projet en ligne <ExternalLink /></a> : <span><i /> Projet privé ou non déployé</span>}
+              {hasDemo ? <a href={project.demo} target="_blank" rel="noreferrer">{isDesign ? "Ouvrir le prototype" : "Explorer le projet en ligne"} <ExternalLink /></a> : <span><i /> Projet privé ou non déployé</span>}
             </div>
           </header>
 
-          <ProjectCarousel media={media} title={project.title} />
+          <ProjectCarousel media={media} title={project.title} framed={isDesign} />
+          {isDesign && project.designLinks?.length > 0 && (
+            <nav className="design-project-links" aria-label={`Explorer les prototypes de ${project.title}`}>
+              {project.designLinks.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <ExternalLink size={15} /></a>)}
+            </nav>
+          )}
         </div>
       </section>
 
@@ -196,32 +229,32 @@ const ProjectDetail = () => {
         <div className="case-facts">
           <div><Clock /><span>Durée</span><strong>{project.duration}</strong></div>
           <div><Braces /><span>Rôle</span><strong>{technicalProfile.role}</strong></div>
-          <div><ArrowUpRight /><span>Statut</span><strong>{hasDemo ? "Disponible en ligne" : "Prototype / projet privé"}</strong></div>
+          <div><ArrowUpRight /><span>Statut</span><strong>{isDesign ? "Maquettes & prototype Figma" : hasDemo ? "Disponible en ligne" : "Prototype / projet privé"}</strong></div>
         </div>
 
         <section id="probleme" className="case-story reveal-blur">
           <p className="section-index">01 — Problème & périmètre</p>
-          <div><h2>Le besoin derrière<br /><em>le code.</em></h2><p>{technicalProfile.problem}</p></div>
+          <div><h2>Le besoin derrière<br /><em>{isDesign ? "les interfaces." : "le code."}</em></h2><p>{technicalProfile.problem}</p></div>
         </section>
 
         <section id="architecture" className="case-engineering reveal-blur">
           <div className="case-engineering__intro">
-            <p className="section-index">02 — Architecture & décisions</p>
-            <h2>Des choix techniques<br />qui servent <em>le produit.</em></h2>
+            <p className="section-index">{isDesign ? "02 — Conception & décisions" : "02 — Architecture & décisions"}</p>
+            <h2>{isDesign ? "Des choix de design" : "Des choix techniques"}<br />qui servent <em>le produit.</em></h2>
             <p>{technicalProfile.architecture}</p>
           </div>
           <ol>{technicalProfile.decisions.map((decision, index) => <li key={decision}><small>{String(index + 1).padStart(2, "0")}</small><span>{decision}</span></li>)}</ol>
-          <div className="case-flow" aria-label="Flux d’architecture">{technicalProfile.layers.map((layer, index) => <span key={layer}>{layer}{index < technicalProfile.layers.length - 1 && <ArrowRight />}</span>)}</div>
+          <div className="case-flow" aria-label={isDesign ? "Démarche de conception" : "Flux d’architecture"}>{technicalProfile.layers.map((layer, index) => <span key={layer}>{layer}{index < technicalProfile.layers.length - 1 && <ArrowRight />}</span>)}</div>
           <p className="case-tradeoff"><strong>Compromis assumé</strong>{technicalProfile.tradeoff}</p>
         </section>
 
         <section id="contribution" className="case-contributions reveal-blur">
-          <div><p className="section-index">03 — Ma contribution</p><h2>Ce que j’ai<br /><em>développé.</em></h2></div>
+          <div><p className="section-index">03 — Ma contribution</p><h2>Ce que j’ai<br /><em>{isDesign ? "conçu." : "développé."}</em></h2></div>
           <ul>{technicalProfile.contributions.map((contribution) => <li key={contribution}><ArrowRight /><span>{contribution}</span></li>)}</ul>
         </section>
 
         <section id="stack" className="case-stack reveal-blur">
-          <p className="section-index">04 — Stack technique</p>
+          <p className="section-index">{isDesign ? "04 — Outils & compétences" : "04 — Stack technique"}</p>
           <div>{project.technologies.map((technology, index) => <span key={technology}><small>{String(index + 1).padStart(2, "0")}</small>{technology}</span>)}</div>
         </section>
 

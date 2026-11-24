@@ -1,5 +1,5 @@
 import { Mail, Github, Linkedin, MapPin, Phone, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { PageHeader } from "@/components/PageHeader";
 import { useReveal } from "@/hooks/useReveal";
@@ -11,7 +11,8 @@ const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [isLoading, setIsLoading] = useState(false);
 
-  emailjs.init("uAT3KZe3BBX3kPeuH");
+  const sending = useRef(false);
+  const [sendError, setSendError] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -19,20 +20,30 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending.current) return;
+    const values = Object.fromEntries(Object.entries(form).map(([key, value]) => [key, value.trim()]));
+    if (!values.name || !values.email || !values.message) {
+      toast({ title: "Champs incomplets", description: "Veuillez remplir tous les champs avec un contenu valide.", variant: "destructive" });
+      return;
+    }
+    sending.current = true;
+    setSendError(false);
     setIsLoading(true);
     try {
       await emailjs.send("service_d9jqt1l", "template_vxe8mpu", {
-        name: form.name,
-        email: form.email,
-        message: form.message,
-      });
+        name: values.name,
+        email: values.email,
+        reply_to: values.email,
+        message: values.message,
+      }, { publicKey: "uAT3KZe3BBX3kPeuH" });
       toast({
         title: "Message envoyé !",
         description: "Merci pour votre message. Je vous répondrai dans les plus brefs délais.",
         duration: 5000,
       });
       setForm({ name: "", email: "", message: "" });
-    } catch (error) {
+    } catch {
+      setSendError(true);
       toast({
         title: "Erreur",
         description: "Une erreur s'est produite lors de l'envoi du message. Veuillez réessayer.",
@@ -40,6 +51,7 @@ const Contact = () => {
         duration: 5000,
       });
     } finally {
+      sending.current = false;
       setIsLoading(false);
     }
   };
@@ -119,7 +131,7 @@ const Contact = () => {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="reveal-blur flex flex-col gap-5">
+          <form onSubmit={handleSubmit} className="reveal-blur flex flex-col gap-5" aria-busy={isLoading}>
             <div>
               <label htmlFor="name" className="block text-xs text-muted-foreground mb-1.5">
                 Nom complet
@@ -128,6 +140,8 @@ const Contact = () => {
                 id="name"
                 name="name"
                 type="text"
+                autoComplete="name"
+                maxLength={120}
                 required
                 disabled={isLoading}
                 value={form.name}
@@ -143,6 +157,8 @@ const Contact = () => {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
+                maxLength={254}
                 required
                 disabled={isLoading}
                 value={form.email}
@@ -158,6 +174,7 @@ const Contact = () => {
                 id="message"
                 name="message"
                 required
+                maxLength={5000}
                 rows={4}
                 disabled={isLoading}
                 value={form.message}
@@ -177,6 +194,12 @@ const Contact = () => {
               {isLoading ? "Envoi en cours..." : "Envoyer le message"}
               {!isLoading && <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />}
             </button>
+            {sendError && (
+              <p role="alert" className="text-sm text-muted-foreground">
+                L’envoi a échoué. Votre message est conservé. Vous pouvez réessayer ou m’écrire à{" "}
+                <a className="underline text-primary" href="mailto:ramatoulaye.rtg@gmail.com">ramatoulaye.rtg@gmail.com</a>.
+              </p>
+            )}
           </form>
         </div>
       </div>

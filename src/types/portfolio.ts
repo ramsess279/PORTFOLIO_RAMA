@@ -1,8 +1,10 @@
 export type PortfolioSection = "manifesto" | "projects" | "method" | "expertise" | "skills" | "experience" | "education" | "about" | "contact";
 
-export type ProjectMedia = { type: "image" | "video" | string; src: string };
+export type ProjectMedia = { type: "image" | "video" | string; src: string; caption?: string };
 
 export type PortfolioProject = {
+  kind?: "development" | "design";
+  designLinks?: { label: string; url: string }[];
   id: number;
   title: string;
   technologies: string[];

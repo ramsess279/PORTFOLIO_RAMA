@@ -1,3 +1,4 @@
+import { DeviceFrame } from "@/components/DeviceFrame";
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Database, Download, Github, Linkedin, Server, Terminal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -6,11 +7,13 @@ import { useTheme } from "@/hooks/useTheme";
 import projectsData from "@/data/projects.json";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
 
-const featuredIds = [-1, 0, 1, 9];
+const featuredIds = [-1, 0, 1, 9, 13, 14];
 const projectMeta: Record<number, { index: string; type: string; accent: string; role: string; architecture: string; result: string }> = {
   [-1]: { index: "01", type: "Civic tech · Back-end", accent: "Un système de vote pensé autour du métier et de la confiance.", role: "Architecture & API", architecture: "DDD · Hexagonal", result: "Métier isolé et testable" },
   0: { index: "02", type: "E-commerce · Full-stack", accent: "Une boutique fonctionnelle conçue et livrée en 72 heures.", role: "Front + Back", architecture: "React · REST API", result: "MVP livré en 72 h" },
   1: { index: "03", type: "SaaS RH · Full-stack", accent: "Des processus RH complexes transformés en modules métier clairs.", role: "Full-stack", architecture: "Node · Prisma", result: "Workflow multi-rôles" },
+  14: { index: "06", type: "Design mobile · AyosHouse", accent: "Le suivi des chambres, pensé pour les équipes sur le terrain.", role: "UI/UX mobile", architecture: "Parcours · États · Actions", result: "Prototype mobile interactif" },
+  13: { index: "05", type: "Design UI/UX · Figma", accent: "Un langage visuel partagé, du pilotage web au quotidien des salariés.", role: "UI/UX & prototypage", architecture: "Composants · Clair / sombre", result: "Maquettes web & mobile" },
   9: { index: "04", type: "Travel · Front-end", accent: "Une expérience responsive structurée autour de contenus et parcours riches.", role: "Front-end", architecture: "Next.js · React", result: "UX responsive" },
 };
 
@@ -37,7 +40,7 @@ const Home = () => {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [evaporating, setEvaporating] = useState(false);
-  const configuredFeatured = content.projects.filter((project) => project.featured && !project.commented).slice(0, 4);
+  const configuredFeatured = content.projects.filter((project) => project.featured && !project.commented).slice(0, 6);
   const featuredRank = (id: number) => {
     const rank = featuredIds.indexOf(id);
     return rank === -1 ? featuredIds.length : rank;
@@ -157,28 +160,32 @@ const Home = () => {
           <div><p className="section-index">03 — Études de cas</p><h2>Projets<br /><em>techniques.</em></h2></div>
           <p>Des applications documentées par leurs choix de stack, leur architecture et les problèmes résolus.</p>
         </header>
+        {[
+          { id: "design", title: "Maquettes & prototypes", description: "Des interfaces conçues sur Figma, à explorer en prototype interactif.", items: featured.filter((project) => project.kind === "design") },
+          { id: "applications", title: "Applications développées", description: "Des applications web et des services conçus et développés.", items: featured.filter((project) => project.kind !== "design") },
+        ].filter((group) => group.items.length > 0).map((group) => (
+          <section className="project-group" key={group.id} aria-labelledby={`project-list-${group.id}`}>
+            <header className="project-group-heading"><h3 className="project-group-title" id={`project-list-${group.id}`}>{group.title}</h3><p>{group.description}</p></header>
         <div className="project-list">
-          {featured.map((project, index) => {
+          {group.items.map((project, index) => {
             const meta = projectMeta[project.id];
             return (
-              <article className="project-story reveal-blur" key={project.id}>
-                <Link to={`/projects/${project.id}`} className="project-media" aria-label={`Découvrir ${project.title}`}>
-                  {project.id === -1 ? <NaatalCover /> : <img src={project.media[0]?.src || "/placeholder.svg"} alt="" loading={index > 1 ? "lazy" : "eager"} />}
+              <article className="project-story" key={project.id}>
+                <Link to={`/projects/${project.id}`} className={`project-media${project.id === 14 ? " project-media--mobile" : ""}`} aria-label={`Découvrir ${project.title}`}>
+                  {project.id === -1 ? <NaatalCover /> : project.kind === "design" ? <DeviceFrame src={project.media[0]?.src || "/placeholder.svg"} alt={`Aperçu de ${project.title}`} mobile={project.id === 14} loading={index > 1 ? "lazy" : "eager"} /> : <img src={project.media[0]?.src || "/placeholder.svg"} alt={`Aperçu de ${project.title}`} loading={index > 1 ? "lazy" : "eager"} />}
                   <span className="project-open">Voir le projet <ArrowUpRight /></span><span className="project-number">{meta.index}</span>
                 </Link>
                 <div className="project-content">
-                  <p className="project-type">{meta.type}</p><h3>{project.title.split(" - ")[0].split(" – ")[0]}</h3><p className="project-accent">{meta.accent}</p>
+                  <p className="project-type">{meta.type}</p><h3>{project.title.split(" - ")[0].split(" – ")[0]}</h3><p className="project-accent">{project.description}</p>
                   <div className="project-tags">{project.technologies.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}</div>
-                  <dl className="project-engineering">
-                    <div><dt>Rôle</dt><dd>{meta.role}</dd></div>
-                    <div><dt>Architecture</dt><dd>{meta.architecture}</dd></div>
-                    <div><dt>Résultat</dt><dd>{meta.result}</dd></div>
-                  </dl>
+
                 </div>
               </article>
             );
           })}
         </div>
+          </section>
+        ))}
         <div className="projects-more reveal-blur"><Link to="/projects">Voir toutes les réalisations <ArrowUpRight /></Link></div>
       </section>
 

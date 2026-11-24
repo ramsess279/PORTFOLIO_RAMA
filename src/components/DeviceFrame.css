@@ -1,0 +1,30 @@
+.device-frame { position: relative; box-sizing: border-box; background: #101216; border: 2px solid #74777b; box-shadow: 0 12px 25px #0003; overflow: hidden; flex: none; }
+.device-frame--computer { width: 100%; height: 100%; border-radius: 14px; padding: 14px 7px 10px; }
+.device-frame--computer::before { content: ''; position: absolute; top: 4px; left: 50%; width: 4px; height: 4px; border-radius: 50%; background: #535b66; }
+.device-frame--phone { height: 100%; width: auto; max-width: 100%; aspect-ratio: 430/932; border-radius: 28px; padding: 7px; }
+.device-frame--phone::after { content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 25%; height: 10px; background: #08090b; border-radius: 15px; }
+.device-frame img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; border-radius: 6px; transform: none !important; }
+.device-frame--phone img { border-radius: 20px; }
+.project-media:has(.device-frame), .archive-media:has(.device-frame) { display: flex; justify-content: center; align-items: center; padding: clamp(.8rem, 2vw, 1.5rem); background: #111722; }
+.carousel-slide > .device-frame { min-height: 0; max-height: 100%; }
+
+/* Absolute screens avoid percentage-height sizing differences in flex/grid galleries. */
+.device-frame__screen { position: absolute; inset: 14px 7px 10px; overflow: hidden; border-radius: 6px; }
+.device-frame--phone .device-frame__screen { inset: 7px; border-radius: 20px; }
+.device-frame .device-frame__screen img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; transform: none; }
+.project-media:has(.device-frame)::after, .archive-media:has(.device-frame)::after { display: none; }
+.case-study--design .carousel-viewport { height: clamp(300px, 62vh, 560px); aspect-ratio: auto; }
+.case-study--design .carousel-slide { grid-template-rows: minmax(0, 1fr) auto; gap: .5rem; }
+.case-study--design .carousel-slide > .device-frame { width: min(100%, 1120px); height: 100%; justify-self: center; }
+.case-study--design .carousel-slide > .device-frame--phone { width: auto; max-width: 100%; }
+@media (max-width: 640px) { .case-study--design .carousel-viewport { height: clamp(280px, 55vh, 420px); aspect-ratio: auto; } }
+.case-study--design .carousel-track { width: 100%; }
+.case-study--design .carousel-slide { min-width: 100%; max-width: 100%; grid-template-columns: minmax(0, 1fr); }
+
+.case-study--design .carousel-slide { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.case-study--design .carousel-slide > .device-frame { flex: 1 1 0; min-height: 0; margin-inline: auto; }
+.case-study--design .carousel-slide > .device-frame--phone { flex: 0 1 auto; width: auto; height: calc(100% - 25px); }
+.case-study--design .carousel-slide > figcaption { flex: 0 0 auto; text-align: center; }
+.case-study--design .carousel-viewport { height: clamp(320px, 68vh, 620px); }
+@media (max-width: 640px) { .case-study--design .carousel-viewport { height: clamp(280px, 55vh, 420px); } }
+.case-study--design .project-carousel > .carousel-viewport { width: 100%; max-width: 100%; aspect-ratio: auto; }

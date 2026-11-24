@@ -1,0 +1,11 @@
+.design-project-links { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 0; }
+.design-project-links a { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.1rem; border: 1px solid var(--case-soft); border-radius: 999px; color: var(--case-ink); font-size: .8rem; transition: color .2s, border-color .2s; }
+.design-project-links a:hover, .design-project-links a:focus-visible { color: var(--case-accent); border-color: var(--case-accent); }
+.case-study--design .carousel-viewport { aspect-ratio: 16/10; }
+.case-study--design .carousel-slide { grid-template-rows: minmax(0, 1fr) auto; gap: .65rem; }
+.case-study--design .carousel-slide img { min-height: 0; }
+.design-media-caption { color: var(--case-soft); font-size: .75rem; text-align: center; }
+@media (max-width: 640px) {
+  .case-study--design .carousel-viewport { aspect-ratio: 4/5; }
+  .design-project-links a { font-size: .75rem; }
+}

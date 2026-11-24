@@ -33,7 +33,7 @@ const normalizeContent = (saved?: Partial<PortfolioContent> | null): PortfolioCo
   let expertise = saved?.expertise || defaultPortfolioContent.expertise;
   let experiences = (saved?.experiences || defaultPortfolioContent.experiences).map((experience) => /digital media mobile/i.test(experience.place) && experience.text === previousDmmDescription ? { ...experience, text: dmmMissions.join("; ") } : experience);
   let about = { ...defaultPortfolioContent.about, ...saved?.about };
-  const projects = (saved?.projects || defaultPortfolioContent.projects).map((project) => {
+  const projects: PortfolioContent["projects"] = (saved?.projects || defaultPortfolioContent.projects).map((project) => {
     const projectDefaults = defaultPortfolioContent.projects.find((item) => item.id === project.id);
     const obsoleteBuiltInCopy = (project.id === 0 && project.description.startsWith("Je vous présente MiniBloom"))
       || (project.id === 1 && project.description.includes("architecture monolithique distribuée"))
@@ -42,6 +42,25 @@ const normalizeContent = (saved?: Partial<PortfolioContent> | null): PortfolioCo
       || (project.id === 11 && project.description.startsWith("Plateforme de services de jets"));
     return { ...projectDefaults, ...project, description: obsoleteBuiltInCopy ? projectDefaults?.description || project.description : project.description, fullDescription: obsoleteBuiltInCopy ? projectDefaults?.fullDescription : project.fullDescription, cvSummary: project.cvSummary || projectDefaults?.cvSummary };
   });
+
+  // Ship the two distinct design projects to existing saved portfolios.
+  for (const id of [13, 14]) {
+    const defaults = defaultPortfolioContent.projects.find((project) => project.id === id);
+    if (!defaults) continue;
+    const index = projects.findIndex((project) => project.id === id);
+    if (index >= 0 && id === 13) {
+      const media = projects[index].media.filter((item) => item.src !== "/images/projects/ayos/splash.png" && item.src !== "/images/projects/ayos/landing.png" && item.src !== defaults.media[0]?.src);
+      projects[index] = { ...projects[index], media: [defaults.media[0], ...media] };
+    }
+    if (index < 0) projects.push(defaults);
+    else if (!projects[index].media.some((media) => media.src === defaults.media[0]?.src)) {
+      projects[index] = { ...projects[index], media: [defaults.media[0], ...projects[index].media] };
+    }
+    // Migrate the previous built-in AYOS links to prototype-only destinations.
+    if (index >= 0 && id === 13 && projects[index].demo?.includes("figma.com/design/VUWy6WyxKVH4knfWG66Ckw/")) {
+      projects[index] = { ...projects[index], title: defaults.title, fullDescription: defaults.fullDescription, demo: defaults.demo, designLinks: defaults.designLinks };
+    }
+  }
 
   if (legacy) {
     if (identity.role === "Fullstack Developer · Business Analyst") identity.role = defaultPortfolioContent.identity.role;
