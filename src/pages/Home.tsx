@@ -9,7 +9,7 @@ import { usePortfolioContent } from "@/hooks/usePortfolioContent";
 
 const featuredIds = [-1, 0, 1, 9, 13, 14];
 const projectMeta: Record<number, { index: string; type: string; accent: string; role: string; architecture: string; result: string }> = {
-  [-1]: { index: "01", type: "Civic tech · Back-end", accent: "Un système de vote pensé autour du métier et de la confiance.", role: "Architecture & API", architecture: "DDD · Hexagonal", result: "Métier isolé et testable" },
+  [-1]: { index: "01", type: "Civic tech · Full-stack", accent: "Un prototype de vote conçu autour de la confiance et de l’unicité.", role: "Full-stack & architecture", architecture: "DDD · Hexagonal", result: "Prototype testé & déployé" },
   0: { index: "02", type: "E-commerce · Full-stack", accent: "Une boutique fonctionnelle conçue et livrée en 72 heures.", role: "Front + Back", architecture: "React · REST API", result: "MVP livré en 72 h" },
   1: { index: "03", type: "SaaS RH · Full-stack", accent: "Des processus RH complexes transformés en modules métier clairs.", role: "Full-stack", architecture: "Node · Prisma", result: "Workflow multi-rôles" },
   14: { index: "06", type: "Design mobile · AyosHouse", accent: "Le suivi des chambres, pensé pour les équipes sur le terrain.", role: "UI/UX mobile", architecture: "Parcours · États · Actions", result: "Prototype mobile interactif" },
@@ -172,7 +172,7 @@ const Home = () => {
             return (
               <article className="project-story" key={project.id}>
                 <Link to={`/projects/${project.id}`} className={`project-media${project.id === 14 ? " project-media--mobile" : ""}`} aria-label={`Découvrir ${project.title}`}>
-                  {project.id === -1 ? <NaatalCover /> : project.kind === "design" ? <DeviceFrame src={project.media[0]?.src || "/placeholder.svg"} alt={`Aperçu de ${project.title}`} mobile={project.id === 14} loading={index > 1 ? "lazy" : "eager"} /> : <img src={project.media[0]?.src || "/placeholder.svg"} alt={`Aperçu de ${project.title}`} loading={index > 1 ? "lazy" : "eager"} />}
+                  {project.id === -1 && (!project.media[0] || project.media[0].src === "/placeholder.svg") ? <NaatalCover /> : project.kind === "design" ? <DeviceFrame src={project.media[0]?.src || "/placeholder.svg"} alt={`Aperçu de ${project.title}`} mobile={project.id === 14} loading={index > 1 ? "lazy" : "eager"} /> : <img src={project.media[0]?.src || "/placeholder.svg"} alt={`Aperçu de ${project.title}`} loading={index > 1 ? "lazy" : "eager"} />}
                   <span className="project-open">Voir le projet <ArrowUpRight /></span><span className="project-number">{meta.index}</span>
                 </Link>
                 <div className="project-content">

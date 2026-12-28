@@ -43,6 +43,32 @@ const normalizeContent = (saved?: Partial<PortfolioContent> | null): PortfolioCo
     return { ...projectDefaults, ...project, description: obsoleteBuiltInCopy ? projectDefaults?.description || project.description : project.description, fullDescription: obsoleteBuiltInCopy ? projectDefaults?.fullDescription : project.fullDescription, cvSummary: project.cvSummary || projectDefaults?.cvSummary };
   });
 
+  // Upgrade only the original unfinished NAATALVOTE entry, preserving admin edits.
+  const naatalvote = defaultPortfolioContent.projects.find((project) => project.id === -1);
+  const naatalvoteIndex = projects.findIndex((project) => project.id === -1);
+  if (naatalvote && naatalvoteIndex >= 0) {
+    const current = projects[naatalvoteIndex];
+    const oldTitle = current.title === "Naatalvote - Digitalisation du processus de vote";
+    const oldDescription = current.description.startsWith("Projet personnel de soutenance visant à digitaliser le processus de vote au Sénégal.");
+    const oldFullDescription = current.fullDescription?.includes("Le projet est encore en cours de finalisation avant déploiement.");
+    const oldMedia = !current.media?.some((item) => item.src !== "/placeholder.svg");
+    const oldDemo = !current.demo || current.demo === "#";
+    const oldTech = current.technologies.join("|") === "Java|Spring Boot|Architecture Hexagonale (DDD)|PostgreSQL";
+    const oldSummary = !current.cvSummary || current.cvSummary.startsWith("Backend de vote numérique conçu avec Spring Boot");
+    projects[naatalvoteIndex] = {
+      ...current,
+      title: oldTitle ? naatalvote.title : current.title,
+      description: oldDescription ? naatalvote.description : current.description,
+      fullDescription: !current.fullDescription || oldFullDescription ? naatalvote.fullDescription : current.fullDescription,
+      technologies: oldTech ? naatalvote.technologies : current.technologies,
+      cvSummary: oldSummary ? naatalvote.cvSummary : current.cvSummary,
+      duration: current.duration === "Projet de soutenance" ? naatalvote.duration : current.duration,
+      media: oldMedia ? naatalvote.media : current.media,
+      demo: oldDemo ? naatalvote.demo : current.demo,
+      sourceLinks: current.sourceLinks || naatalvote.sourceLinks,
+    };
+  }
+
   // Ship the two distinct design projects to existing saved portfolios.
   for (const id of [13, 14]) {
     const defaults = defaultPortfolioContent.projects.find((project) => project.id === id);

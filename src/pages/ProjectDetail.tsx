@@ -57,15 +57,15 @@ const technicalProfiles: Record<number, TechnicalProfile> = {
     tradeoff: "Partager les fondations visuelles tout en adaptant la densité d’information et la navigation aux usages web et mobile.",
   },
   [-1]: {
-    role: "Architecture back-end",
-    problem: "Transformer un processus de vote sensible en règles métier explicites, sans laisser le framework dicter le fonctionnement du domaine.",
-    architecture: "Le domaine reste au centre. Les cas d’usage orchestrent les règles, tandis que Spring Boot et PostgreSQL restent accessibles par des ports et des adaptateurs.",
-    decisions: ["DDD pour nommer et isoler le métier", "Architecture hexagonale pour limiter le couplage", "PostgreSQL pour une persistance relationnelle robuste"],
-    contributions: ["Modélisation du domaine électoral", "Définition des cas d’usage et des contrats", "Implémentation de l’API avec Spring Boot", "Conception de la couche de persistance"],
-    outcome: "Un socle back-end structuré, lisible et prêt à évoluer sans mélanger les règles métier avec l’infrastructure.",
-    nextStep: "Finaliser les scénarios métier, renforcer la sécurité et préparer le déploiement.",
-    layers: ["Entrées API", "Cas d’usage", "Domaine", "Adaptateurs SQL"],
-    tradeoff: "Privilégier une structure métier plus exigeante au départ pour gagner en testabilité et en évolutivité.",
+    role: "Développement full-stack & architecture",
+    problem: "Faciliter le vote à distance dans un prototype pensé pour le Sénégal, tout en empêchant le double vote, en protégeant le choix de l’électeur et en assurant la traçabilité des actions sensibles.",
+    architecture: "Le front React/TypeScript dialogue en HTTPS avec les contrôleurs REST Spring Boot. Les services applicatifs orchestrent les cas d’usage et appellent des ports ; les adaptateurs d’infrastructure accèdent à PostgreSQL, Redis (OTP temporaires) et à l’API d’identité simulée. Le domaine reste indépendant des détails techniques.",
+    decisions: ["DDD et architecture hexagonale : quatre modules Maven, API, application, domaine et infrastructure", "Transaction et contrainte d’unicité électeur-élection : aucune seconde participation pour le même scrutin", "Séparation TraceVote / Vote : suivi de la participation sans lien direct avec le choix du candidat", "JWT signé, RBAC, codes OTP temporaires et journal d’audit côté serveur"],
+    contributions: ["Analyse des besoins, modélisation UML et conception du modèle relationnel", "Développement React et Spring Boot des espaces citoyen, administrateur, opérateur et super-administrateur", "Automatisation de l’ouverture et de la clôture des scrutins, gel des modifications 48 heures avant l’ouverture", "Gestion du vote, reçu sans indication du choix, contrôles d’accès et alertes de fraude simulées", "Tests automatisés, conteneurisation Docker, pipeline GitHub Actions et revue de code assistée par agent en mode règles/simulation"],
+    outcome: "Prototype testé et déployé sur Render : 31 tests Java réussis, et un test de concurrence où 20 requêtes simultanées pour le même électeur dans la même élection ont donné un seul bulletin enregistré et 19 refus. Les captures illustrent des données fictives, jamais un scrutin réel.",
+    nextStep: "Valider la livraison continue complète et le retour à une version précédente dans le cloud, ainsi que l’évaluation de la revue agentique avec un modèle IA réel et les intégrations d’identité et de détection de fraude.",
+    layers: ["React / HTTPS", "Contrôleurs API", "Services & domaine", "Ports / adaptateurs", "PostgreSQL / Redis"],
+    tradeoff: "Privilégier une structure métier rigoureuse, des tests et la protection des données dans un prototype pédagogique ; les intégrations d’identité et de fraude réelles restent hors du périmètre démontré.",
   },
   0: {
     role: "Développement full-stack",
@@ -217,6 +217,11 @@ const ProjectDetail = () => {
           </header>
 
           <ProjectCarousel media={media} title={project.title} framed={isDesign} />
+          {project.sourceLinks?.length > 0 && (
+            <nav className="design-project-links" aria-label={`Code source de ${project.title}`}>
+              {project.sourceLinks.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <ExternalLink size={15} /></a>)}
+            </nav>
+          )}
           {isDesign && project.designLinks?.length > 0 && (
             <nav className="design-project-links" aria-label={`Explorer les prototypes de ${project.title}`}>
               {project.designLinks.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <ExternalLink size={15} /></a>)}

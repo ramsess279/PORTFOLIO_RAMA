@@ -211,18 +211,64 @@
     },
     {
       "id": -1,
-      "title": "Naatalvote - Digitalisation du processus de vote",
-      "technologies": ["Java", "Spring Boot", "Architecture Hexagonale (DDD)", "PostgreSQL"],
-      "description": "Projet personnel de soutenance visant à digitaliser le processus de vote au Sénégal. Backend conçu en Java avec Spring Boot, en appliquant une architecture hexagonale (Domain-Driven Design) pour séparer clairement le métier de l'infrastructure technique.",
-      "fullDescription": "Naatalvote est un projet personnel de soutenance visant à digitaliser le processus de vote au Sénégal. Le backend est développé en Java avec Spring Boot, en appliquant les principes du Domain-Driven Design et une architecture hexagonale, afin de garantir une séparation claire entre la logique métier et les détails techniques (base de données, frameworks). Le projet est encore en cours de finalisation avant déploiement.",
-      "cvSummary": "Backend de vote numérique conçu avec Spring Boot, DDD et architecture hexagonale pour isoler le domaine de l’infrastructure.",
-      "duration": "Projet de soutenance",
+      "title": "NAATALVOTE – Plateforme de vote électronique sécurisée",
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis",
+        "DDD / Architecture hexagonale",
+        "Flyway",
+        "JUnit",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "description": "Prototype full-stack de vote électronique pour le Sénégal : authentification CNI/OTP de démonstration, vote unique, confidentialité du choix, cycle électoral automatisé et traçabilité des actions.",
+      "fullDescription": "NAATALVOTE est mon projet individuel de fin d’études : un prototype académique de vote électronique pour le Sénégal, avec des données fictives et aucun scrutin réel. Il réunit quatre profils utilisateurs, une authentification CNI/OTP simulée, des scrutins automatisés et un reçu qui ne révèle pas le candidat choisi. Le front React/TypeScript communique avec un backend Spring Boot organisé en quatre modules Maven (API, application, domaine, infrastructure). Les données de participation et les bulletins sont séparés ; des tests automatisés vérifient notamment l’unicité du vote sous concurrence. Le prototype a été déployé sur Render ; le service de démonstration peut nécessiter un temps de démarrage.",
+      "cvSummary": "Prototype de vote électronique full-stack : Spring Boot, React, PostgreSQL, Redis, DDD/hexagonal, tests automatisés, CI/CD et déploiement de démonstration.",
+      "duration": "2026 · Projet de fin d’études",
       "referent": "",
       "media": [
-        {"type": "image", "src": "/placeholder.svg"}
+        {
+          "type": "image",
+          "src": "/images/projects/naatalvote/tableau-de-bord.png",
+          "caption": "Espace citoyen : élections et tableau de bord"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/naatalvote/confirmation-vote.png",
+          "caption": "Parcours de vote : confirmation du choix (données fictives)"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/naatalvote/recu-de-vote.png",
+          "caption": "Reçu de participation sans mention du candidat (démonstration)"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/naatalvote/vote-unique.png",
+          "caption": "Contrôle d’unicité : participation déjà enregistrée"
+        },
+        {
+          "type": "image",
+          "src": "/images/projects/naatalvote/journal-audit.png",
+          "caption": "Espace super-administrateur : journal des actions sensibles"
+        }
       ],
-      "demo": "#",
-      "difficulty": 5
+      "demo": "https://naatalvote-frontend-nkna.onrender.com/",
+      "difficulty": 5,
+      "sourceLinks": [
+        {
+          "label": "Code source back-end",
+          "url": "https://github.com/rama-lpb/NAATALVOTE_BACKEND"
+        },
+        {
+          "label": "Code source front-end",
+          "url": "https://github.com/rama-lpb/NAATALVOTE_FRONTEND"
+        }
+      ]
     },
     {
       "id": 12,

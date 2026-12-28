@@ -31,7 +31,7 @@ const ProjetsSection = () => {
             const content = (
               <>
                 <div className={`archive-media${project.id === 14 ? " project-media--mobile" : ""}`}>
-                  {project.id === -1 ? (
+                  {project.id === -1 && (!project.media[0] || project.media[0].src === "/placeholder.svg") ? (
                     <div className="naatal-cover" aria-hidden="true"><div className="naatal-grid" /><span className="naatal-kicker">Sénégal · Civic technology</span><strong>Naatal<br />vote</strong><div className="naatal-ballot"><span /><span /><span /></div><span className="naatal-domain">Domain-driven<br />by design.</span></div>
                   ) : (
                     project.kind === "design" ? <DeviceFrame src={project.media[0]?.src || "/placeholder.svg"} alt={`Aperçu de ${project.title}`} mobile={project.id === 14} loading={index > 1 ? "lazy" : "eager"} /> : <img src={project.media[0]?.src || "/placeholder.svg"} alt={`Aperçu de ${project.title}`} loading={index > 1 ? "lazy" : "eager"} />

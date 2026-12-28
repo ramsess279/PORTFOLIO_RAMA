@@ -5,6 +5,7 @@ export type ProjectMedia = { type: "image" | "video" | string; src: string; capt
 export type PortfolioProject = {
   kind?: "development" | "design";
   designLinks?: { label: string; url: string }[];
+  sourceLinks?: { label: string; url: string }[];
   id: number;
   title: string;
   technologies: string[];
