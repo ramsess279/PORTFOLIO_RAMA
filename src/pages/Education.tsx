@@ -6,13 +6,13 @@ const formations = [
   {
     titre: "Licence 3 Développement Web/Mobile & Génie Logiciel",
     etablissement: "ESP 221 (École Supérieure Professionnelle 221)",
-    periode: "2026 - En cours",
+    periode: "Décembre 2026 · Terminé",
     description: "Approfondissement du développement web, mobile, de l’architecture logicielle et de la conduite de projets numériques.",
   },
   {
     titre: "Développement FullStack Web/Mobile",
     etablissement: "Orange Digital Center",
-    periode: "2025",
+    periode: "2025 · Terminé",
     description: "Programme pratique centré sur la conception et la livraison d’applications full-stack web et mobile.",
   },
   {

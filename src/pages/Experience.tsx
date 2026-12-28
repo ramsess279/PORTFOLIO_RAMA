@@ -44,7 +44,7 @@ const experiences = [
     title: "Formation Développement Web Fullstack - Sonatel Academy",
     company: "Sonatel Academy",
     location: "Dakar, Sénégal",
-    period: "Février 2024 - Décembre 2024",
+    period: "2025 · Formation terminée",
     duration: "11 mois",
     description:
       "Formation intensive en développement web fullstack avec réalisation de 7 projets professionnels. Apprentissage des meilleures pratiques de développement, participation à des compétitions et déploiement de projets en production.",

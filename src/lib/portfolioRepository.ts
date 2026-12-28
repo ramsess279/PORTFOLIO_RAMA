@@ -131,6 +131,24 @@ const normalizeContent = (saved?: Partial<PortfolioContent> | null): PortfolioCo
   })).filter((group) => group.items.length);
   cv.summary = cv.summary.replace("Ma maîtrise de l’analyse métier me permet de transformer un besoin complexe en solution technique claire et maintenable.", "Je privilégie un code clair, testable et maintenable, de la conception au déploiement.");
 
+  // Refresh the owner-confirmed completion dates and replace the previous CV.
+  // Newer administrator uploads and unrelated customizations stay intact.
+  const completedEducation = (item: PortfolioContent["education"][number]) => {
+    if (/licence 3/i.test(item.title) && /en cours/i.test(item.period)) {
+      return { ...item, period: "Décembre 2026 — Terminé" };
+    }
+    if (/orange digital center/i.test(item.place) && /^2025$|en cours/i.test(item.period)) {
+      return { ...item, period: "2025 — Terminé" };
+    }
+    return item;
+  };
+  cv.education = cv.education.map(completedEducation);
+  const education = (saved?.education || defaultPortfolioContent.education).map(completedEducation);
+  const savedResumeDate = Date.parse(saved?.resume?.updatedAt || "");
+  const releasedResumeDate = Date.parse(defaultPortfolioContent.resume.updatedAt || "");
+  const useSavedResume = Boolean(saved?.resume?.url) &&
+    Number.isFinite(savedResumeDate) && savedResumeDate >= releasedResumeDate;
+
   const contact = { ...defaultPortfolioContent.contact, ...saved?.contact };
   if (contact.eyebrow === "09 — Et maintenant ?" && contact.title === "Construisons quelque chose") Object.assign(contact, defaultPortfolioContent.contact);
 
@@ -144,13 +162,13 @@ const normalizeContent = (saved?: Partial<PortfolioContent> | null): PortfolioCo
   contact,
   appearance: { ...defaultPortfolioContent.appearance, ...saved?.appearance },
   sections: { ...defaultPortfolioContent.sections, ...saved?.sections },
-  resume: saved?.resume?.url ? { ...defaultPortfolioContent.resume, ...saved.resume } : { ...defaultPortfolioContent.resume },
+  resume: useSavedResume ? { ...defaultPortfolioContent.resume, ...saved?.resume } : { ...defaultPortfolioContent.resume },
   cv,
   process: saved?.process || defaultPortfolioContent.process,
   expertise,
   skillGroups: developerSkillGroups,
   experiences,
-  education: saved?.education || defaultPortfolioContent.education,
+  education,
   about,
   projects,
   });
